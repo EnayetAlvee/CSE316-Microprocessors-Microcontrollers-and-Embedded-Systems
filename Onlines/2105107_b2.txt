@@ -1,0 +1,65 @@
+.MODEL SMALL
+
+.STACK 100H
+
+.DATA
+    N DW 455
+
+
+.CODE         
+
+
+MAIN PROC
+    MOV AX,@DATA
+    MOV DS,AX
+    
+    
+    MOV AX,N
+   ;MOV BX,10
+   
+    XOR CX,CX
+         
+    ;DIV  BX  ; DX A  VAGSESH AND AX E VAGFOL
+     PUSH AX
+     CALL FUNC
+    
+    
+    
+
+
+
+
+MAIN ENDP
+
+
+
+
+
+FUNC PROC NEAR
+    PUSH BP
+    MOV BP,SP
+    CMP WORD PTR[BP+4] ,10
+    JGE END_IF
+    
+    ADD CX,[BP+4]
+    
+    JMP RETURN
+    
+    
+    
+FUNC ENDP
+
+
+
+END_IF:
+      MOV AX, [BP+4]
+      MOV BX,0AH
+      DIV BX
+      ADD CX,DX
+      PUSH AX
+      CALL FUNC
+      
+RETURN:
+
+
+END MAIN
